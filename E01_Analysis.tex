@@ -1,5 +1,8 @@
 \documentclass{article}
 
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{icomma}
 \usepackage{pdfpages}
 \usepackage[margin=3cm]{geometry}
 \usepackage{hyperref}
@@ -19,28 +22,146 @@
 
 \title{E01: Elektronik Grundpraktikum}
 \author{Mats Reineke \& Jonas Schmallenbach}
-\date{Experiment: 23. \- 25.11.2026}
+\date{Versuchsdurchführung: 23. -- 25.11.2026}
 \maketitle
 
 \tableofcontents
 
 \newpage
 
-\section{Introduction}
-
-\includepdf[pagecommand = \section{Measurements \& Data}, scale = 0.75, pages = 1]{Messprotokoll E06.pdf}
+\includepdf[pagecommand = \section{Messungen \& Daten}, scale = 0.75, pages = 1]{Messprotokoll E06.pdf}
 \includepdf[scale = 1, pages = 2-, scale = 0.9]{Messprotokoll E06.pdf}
 
-\section{Analysis}
+\section{Auswertung}
+\newcolumntype{M}{>{$}l<{$}}
+Die Berechnungen und Diagramme wurden im Notebook \texttt{E01\_Analysis.ipynb} erstellt, die Messwerte sind dem Messprotokoll entnommen.
+Es wird $U_T = 25,7\,$mV verwendet, Gleichungsnummern beziehen sich auf die Versuchsanleitung.
 
-\section{Discussion}
+\subsection{Versuch 1: Verstärkerschaltung mit einem Transistor in Emitterschaltung}
+\subsubsection{Arbeitspunkt}
+\begin{table}[!ht]
+    \centering
+    \caption{Arbeitspunkt der Emitterschaltung, berechnet mit $\beta = 400$ und $U_{BE} = 0,65\,$V.}\label{op1_table}
+    \begin{tabular}{l | M | M | M}
+        Größe           &   \text{berechnet}   &   \text{gemessen}     &   \text{Abweichung} \\
+        \midrule
+        $U_{CE}$ [V]    &   7,71            &   7,16 \pm 0,02       &   -7,1\,\%    \\
+        $U_{BE}$ [V]    &   0,65            &   0,635 \pm 0,003     &   -2,3\,\%    \\
+        $U_{R1}$ [V]    &   14,01           &   13,95 \pm 0,02      &   -0,4\,\%    \\
+        $U_{R2}$ [V]    &   0,988           &   0,991 \pm 0,003     &   +0,3\,\%    \\
+        $U_{E}$ [V]     &   0,338           &   0,360 \pm 0,003     &   +6,5\,\%    \\
+        $U_{C}$ [V]     &   8,05            &   7,48 \pm 0,02       &   -7,1\,\%    \\
+        $I_{C}$ [mA]    &   1,02            &   1,10 \pm 0,10       &   +7,9\,\%
+    \end{tabular}
+\end{table}
+
+Der Kollektorstrom wurde aus dem Spannungsabfall über $R_C$ bestimmt.
+Die Messwerte in Tabelle~\ref{op1_table} stimmen auf $8\,\%$ mit der Berechnung überein, was im Rahmen der Bauteiltoleranzen liegt.
+
+\subsubsection{Verstärkung und Phasenverschiebung}
+Bei $300\,$Hz wurde $V_U = 18,25 \pm 0,32$ gemessen.
+Nach Gleichung (3.26) erwartet man
+$$
+V_U = \frac{R_C}{R_E + U_T/I_C} = 19,25.
+$$
+Die Abweichung von $5\,\%$ ist mit den Widerstandstoleranzen verträglich.
+Die Phasenverschiebung beträgt $(175 \pm 3)^\circ$ (Oszilloskop) bzw.\ $173,2^\circ$ (aus $\Delta t$). Erwartet werden $180^\circ - \arctan(f_{ug}/f) = 174,0^\circ$, da die Schaltung invertiert und der Hochpass am Eingang eine Phasenvoreilung bewirkt.
+
+\subsubsection{Frequenzgang}
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width = 0.8\textwidth]{figures/c1_frequenzgang.png}
+    \caption{Frequenzgang der Emitterschaltung.}\label{c1_fg}
+\end{figure}
+
+Die untere Grenzfrequenz wurde durch einen Fit (Hoch- und Tiefpass erster Ordnung) an den Frequenzgang in Abbildung~\ref{c1_fg} zu $f_{ug} = (31,5 \pm 0,5)\,$Hz bestimmt.
+Mit dem eingebauten Kondensator $C_E = 100\,$nF (statt der berechneten $39\,$nF) und dem gemessenen Eingangswiderstand liefert Gleichung (3.11) $f_{ug} = 1/(2\pi R_\text{Ein} C_E) = (32,7 \pm 0,7)\,$Hz, in guter Übereinstimmung.
+
+\subsubsection{Gleichstromgegenkopplung}
+Mit dem Kondensator von $100\,\mu$F parallel zu $R_E$ wurde bei $5\,$kHz $V_U = 258 \pm 3$ gemessen.
+Der Kondensator schließt den Emitterwiderstand für Wechselspannungen kurz, so dass die Gegenkopplung nur noch für Gleichströme wirkt. Nach Gleichung (3.22) erwartet man daher
+$$
+V_U = \beta\frac{R_C}{r_{BE}} = \frac{R_C I_C}{U_T} = 292.
+$$
+Der Messwert liegt $12\,\%$ darunter, unter anderem weil der Ausgangswiderstand $r_{CE}$ des Transistors parallel zu $R_C$ liegt.
+
+\subsubsection{Eingangs- und Ausgangswiderstand}
+Aus der Messung mit dem Potenziometer ergibt sich
+$$
+R_\text{Ein} = (48,7 \pm 1,1)\,\mathrm{k}\Omega, \qquad R_\text{Aus} = (6,52 \pm 0,15)\,\mathrm{k}\Omega.
+$$
+Erwartet werden $R_\text{Ein} = (R_1 || R_2) || (r_{BE} + \beta R_E) = 43,5\,$k$\Omega$ (Gleichung (3.38)) und $R_\text{Aus} \approx R_C = 6,8\,$k$\Omega$ (Gleichung (3.15)).
+Die Abweichungen von $12\,\%$ und $4\,\%$ sind durch die Bauteiltoleranzen und das nur ungenau bekannte $\beta$ erklärbar.
+
+\subsection{Versuch 2: Verstärkerschaltung mit einem Transistor in Kollektorschaltung}
+\subsubsection{Arbeitspunkt}
+\begin{table}[!ht]
+    \centering
+    \caption{Arbeitspunkt der Kollektorschaltung, berechnet für die eingebauten Widerstände mit $\beta = 400$ und $U_{BE} = 0,7\,$V.}\label{op2_table}
+    \begin{tabular}{l | M | M | M}
+        Größe           &   \text{berechnet}     &   \text{gemessen}     &   \text{Abweichung} \\
+        \midrule
+        $U_{BE}$ [V]    &   0,70            &   0,689 \pm 0,003     &   -1,6\,\%     \\
+        $U_{R1}$ [V]    &   6,96            &   7,80 \pm 0,02       &   +12,1\,\%    \\
+        $U_{R2}$ [V]    &   8,07            &   7,22 \pm 0,01       &   -10,6\,\%    \\
+        $U_{E}$ [V]     &   7,37            &   6,546 \pm 0,003     &   -11,2\,\%    \\
+        $I_{E}$ [mA]    &   15,7            &   13,90 \pm 0,01      &   -11,4\,\%
+    \end{tabular}
+\end{table}
+
+Die Abweichungen in Tabelle~\ref{op2_table} entstehen durch eine kleinere Stromverstärkung als angenommen: Aus $I_B = I_{R1} - I_{R2} = 82,7\,\mu$A folgt $\beta = I_E/I_B - 1 = 167$.
+Damit ergeben sich als theoretische Werte $R_\text{Ein} = 15,6\,$k$\Omega$ (Gleichung (3.43) parallel zum Basisspannungsteiler) und $R_\text{Aus} \approx 2\,\Omega$ (Gleichung (3.45)).
+
+\subsubsection{Verstärkung und Phasenverschiebung}
+Bei $5\,$kHz wurde $V_U = 0,925 \pm 0,005$ gemessen. Erwartet wird $V_U \approx 1$ (Gleichung (3.42)), unter Berücksichtigung des Hochpasses am Eingang $0,971$.
+Die Phasenverschiebung beträgt $(14,8 \pm 0,5)^\circ$ (Oszilloskop) bzw.\ $11,7^\circ$ (aus $\Delta t = 6,5\,\mu$s).
+Der Emitterfolger selbst invertiert nicht, der Hochpass bewirkt aber noch eine Phasenvoreilung von $\arctan(f_{ug}/f) = 12,8^\circ$. Dieser Wert liegt zwischen den beiden Messungen.
+
+\subsubsection{Frequenzgang}
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width = 0.8\textwidth]{figures/c2_frequenzgang.png}
+    \caption{Frequenzgang der Kollektorschaltung.}\label{c2_fg}
+\end{figure}
+
+Der Fit eines Hochpasses erster Ordnung in Abbildung~\ref{c2_fg} ergibt $f_{ug} = (1137 \pm 13)\,$Hz.
+Dabei wurde ein systematischer Ablesefehler von $1\,\%$ berücksichtigt, der so gewählt ist, dass $\chi^2_{red} = 1$ gilt. Die Punkte oberhalb von $1,6\,$MHz wurden wegen Resonanzen ausgeschlossen.
+Die Grenzfrequenz ist etwa zehnmal größer als die vorgesehenen $100\,$Hz, da versehentlich $C_E = 10\,$nF statt $100\,$nF eingelötet wurde. Damit liefert Gleichung (3.11) $1022\,$Hz; die verbleibende Abweichung von $11\,\%$ ist durch die Bauteiltoleranzen erklärbar.
+
+\subsubsection{Länge und Wellenimpedanz des Koaxialkabels}
+Der Sprung des Rechtecksignals erreicht das offene Kabelende nach $\Delta t = (147,3 \pm 0,3)\,$ns. Mit $v = \frac{2}{3}c$ folgt
+$$
+L = v \Delta t = (29,44 \pm 0,06)\,\mathrm{m}.
+$$
+Die weiteren Peaks nach dem Sprung entstehen durch mehrfache Reflexionen am offenen Kabelende und am niederohmigen Ausgang des Emitterfolgers.
+Minimale Reflexionen ergaben sich bei einem Abschlusswiderstand von $Z = (45 \pm 15)\,\Omega$, was mit dem Standardwert von $50\,\Omega$ verträglich ist.
+
+
+\section{Diskussion}
+Im ersten Versuch stimmen die Eigenschaften der Emitterschaltung gut mit der Theorie überein.
+Arbeitspunkt und Verstärkung weichen um höchstens $8\,\%$ von der Berechnung ab, und die untere Grenzfrequenz $f_{ug} = (31,5 \pm 0,5)\,$Hz ist innerhalb von $1,4\,\sigma$ mit dem aus $R_\text{Ein}$ und $C_E$ berechneten Wert $(32,7 \pm 0,7)\,$Hz verträglich.
+Größer sind die Abweichungen beim Eingangswiderstand und bei der Verstärkung mit Gleichstromgegenkopplung (jeweils $12\,\%$).
+Sie liegen außerhalb der Messunsicherheiten, da diese nur die Ablesung berücksichtigen, nicht aber die Bauteiltoleranzen, das angenommene $\beta = 400$ und die Näherungen der Theorie.
+
+Bei der Kollektorschaltung zeigt der Arbeitspunkt, dass die tatsächliche Stromverstärkung mit $\beta \approx 167$ deutlich kleiner war als angenommen.
+Die Grenzfrequenz von $(1137 \pm 13)\,$Hz verfehlt den Zielwert von $100\,$Hz wegen des abweichend eingelöteten Kondensators, passt aber bis auf $11\,\%$ zum tatsächlich verwendeten Wert $C_E = 10\,$nF.
+Dadurch lag die Messfrequenz von $5\,$kHz noch nicht weit genug oberhalb von $f_{ug}$, so dass der Hochpass auch Verstärkung und Phase merklich beeinflusst.
+Die Verstärkung von $0,925 \pm 0,005$ bleibt auch mit dieser Korrektur $5\,\%$ unter der Erwartung, was durch die Ablesefehler allein nicht erklärt wird.
+Die Wellenimpedanz des Kabels ist mit $50\,\Omega$ verträglich, wegen der großen Unsicherheit von $15\,\Omega$ ist dies jedoch kein strenger Test. Bei der Kabellänge ist nur der Fehler der Zeitmessung berücksichtigt, nicht die Unsicherheit der angenommenen Signalgeschwindigkeit $v = \frac{2}{3}c$.
+
+Der dritte Versuch bestätigt qualitativ das erwartete Verhalten der Regleranteile: Der P-Anteil bestimmt die Schnelligkeit, der I-Anteil beseitigt die stationäre Regelabweichung und der D-Anteil dämpft die Überschwingungen.
+Erst die Kombination aller drei Anteile ergab eine schnelle und genaue Regelung.
+Da die Parameter nur in Skalenteilen bekannt sind und nach Augenmaß optimiert wurden, ist ein quantitativer Vergleich mit der Theorie nicht möglich.
+
+Die Genauigkeit der ersten beiden Versuche ließe sich vor allem verbessern, indem die Bauteilwerte und $\beta$ vor dem Einbau gemessen werden. Damit wäre auch der falsche Kondensator aufgefallen.
 
 \newpage
 \bibliographystyle{plain}
 \bibliography{refs}
+\cite{all}
 
 \newpage
-%\includepdf[pagecommand = \section{Appendix}, scale = 0.75, pages = 1]{figures/jupyter.pdf}
+%\includepdf[pagecommand = \section{Anhang}, scale = 0.75, pages = 1]{figures/jupyter.pdf}
 %\includepdf[scale = 1, pages = 2-, scale = 0.9]{figures/jupyter.pdf}
 
 \end{document}

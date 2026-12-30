@@ -7,3 +7,5 @@ E01_Analysis.pdf
 E01_Analysis.synctex.gz
 E01_Analysis.toc
 refs.aux
+*.blg
+*.bbl
