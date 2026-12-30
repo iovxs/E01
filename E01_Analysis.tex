@@ -29,8 +29,8 @@
 
 \newpage
 
-\includepdf[pagecommand = \section{Messungen \& Daten}, scale = 0.75, pages = 1]{figures/prot_mit_ausw.pdf}
-\includepdf[scale = 1, pages = 2-, scale = 0.9]{figures/prot_mit_ausw.pdf}
+\includepdf[pagecommand = \section{Messungen \& Daten}\label{sec:mess}, scale = 0.75, pages = 1]{Messprotokoll E06.pdf}
+\includepdf[scale = 1, pages = 2-, scale = 0.9]{Messprotokoll E06.pdf}
 
 \section{Auswertung}
 \newcolumntype{M}{>{$}l<{$}}
@@ -136,32 +136,37 @@ $$
 Die weiteren Peaks nach dem Sprung entstehen durch mehrfache Reflexionen am offenen Kabelende und am niederohmigen Ausgang des Emitterfolgers.
 Minimale Reflexionen ergaben sich bei einem Abschlusswiderstand von $Z = (45 \pm 15)\,\Omega$, was mit dem Standardwert von $50\,\Omega$ verträglich ist.
 
-\subsection{Motorsteuerung mit Hilfe eines PID-Reglers.}
-Die Auswertung zu diesem Versuchsteil befindet sich handschriftlich im Protokoll.
+\subsection{Versuch 3: Aufbau eines PID-Reglers zur Drehzahlregelung eines Gleichstrommotors}
+Die Dimensionierung und die qualitative Auswertung wurden handschriftlich im Messprotokoll \ref{sec:mess} durchgeführt. 
 
 \section{Diskussion}
 Im ersten Versuch stimmen die Eigenschaften der Emitterschaltung gut mit der Theorie überein.
 Arbeitspunkt und Verstärkung weichen um höchstens $8\,\%$ von der Berechnung ab, und die untere Grenzfrequenz $f_{ug} = (31,5 \pm 0,5)\,$Hz ist innerhalb von $1,4\,\sigma$ mit dem aus $R_\text{Ein}$ und $C_E$ berechneten Wert $(32,7 \pm 0,7)\,$Hz verträglich.
 Größer sind die Abweichungen beim Eingangswiderstand und bei der Verstärkung mit Gleichstromgegenkopplung (jeweils $12\,\%$).
-Sie liegen außerhalb der Messunsicherheiten, da diese nur die Ablesung berücksichtigen, nicht aber die Bauteiltoleranzen, das angenommene $\beta = 400$ und die Näherungen der Theorie.
+Sie liegen außerhalb der Messunsicherheiten, da diese nur die Ablesung berücksichtigen, nicht aber die Bauteiltoleranzen (E12 Standardtoleranz 10\%), das angenommene $\beta = 400$ und die Näherungen der Theorie.
 
 Bei der Kollektorschaltung zeigt der Arbeitspunkt, dass die tatsächliche Stromverstärkung mit $\beta \approx 167$ deutlich kleiner war als angenommen.
 Die Grenzfrequenz von $(1137 \pm 13)\,$Hz verfehlt den Zielwert von $100\,$Hz wegen des abweichend eingelöteten Kondensators, passt aber bis auf $11\,\%$ zum tatsächlich verwendeten Wert $C_E = 10\,$nF.
 Dadurch lag die Messfrequenz von $5\,$kHz noch nicht weit genug oberhalb von $f_{ug}$, so dass der Hochpass auch Verstärkung und Phase merklich beeinflusst.
-Die Verstärkung von $0,925 \pm 0,005$ bleibt auch mit dieser Korrektur $5\,\%$ unter der Erwartung, was durch die Ablesefehler allein nicht erklärt wird.
-Die Wellenimpedanz des Kabels ist mit $50\,\Omega$ verträglich, wegen der großen Unsicherheit von $15\,\Omega$ ist dies jedoch kein strenger Test. Bei der Kabellänge ist nur der Fehler der Zeitmessung berücksichtigt, nicht die Unsicherheit der angenommenen Signalgeschwindigkeit $v = \frac{2}{3}c$.
+Die Verstärkung von $0,925 \pm 0,005$ bleibt auch mit dieser Korrektur $5\,\%$ unter der Erwartung, was durch die Ablesefehler allein nicht erklärt wird, wobei auch hier natürlich zu berücksichtigen ist, dass in die Berechnung der theoretischen Werte auch hier die Bauteiltoleranzen von vor allem den Widerständen mit einfließen.
+Die Wellenimpedanz des Kabels ist mit $50\,\Omega$ verträglich, wegen der großen Unsicherheit von $15\,\Omega$ ist dies jedoch kein strenger Test. Bei der Kabellänge ist nur der Fehler der Zeitmessung berücksichtigt, nicht die Unsicherheit der angenommenen Signalgeschwindigkeit $v = \frac{2}{3}c$. Sodass auch hier die Abweichung zu einer genormten Länge von beispielsweise $30\,$m nicht als signifikant angesehen werden kann.
 
-Der dritte Versuch bestätigt qualitativ das erwartete Verhalten der Regleranteile: Der P-Anteil bestimmt die Schnelligkeit, der I-Anteil beseitigt die stationäre Regelabweichung und der D-Anteil dämpft die Überschwingungen.
+Der dritte Versuch bestätigt qualitativ das erwartete Verhalten der Regleranteile: Der P-Anteil bestimmt hauptsächlich die Verzögerung zwischen Ist und Sollwert, der I-Anteil beseitigt die stationäre Regelabweichung und der D-Anteil dämpft die Überschwingungen.
 Durch Kombination aller drei Anteile ergab sich eine schnelle und genaue Regelung.
 Da die Parameter nur in Skalenteilen bekannt sind und nach Augenmaß optimiert wurden, ist ein quantitativer Vergleich mit der Theorie nicht möglich.
+Wir können jedoch bestätigen, dass der aufgebaute PID-Regler in der Lage ist, die meisten vorgegebenen Signale auf den Sollwert zu regeln und auch einen Betrieb bei niedrigeren Drehzahlen als ohne Regelung ermöglicht.
 
-Die Genauigkeit der ersten beiden Versuche ließe sich vor allem verbessern, indem die Bauteilwerte und $\beta$ vor dem Einbau gemessen werden und mit diesen Werten die Theorie berechnet würde.
+Die Genauigkeit der ersten beiden Versuche ließe sich vor allem verbessern, indem die Bauteilwerte und $\beta$ vor dem Einbau gemessen werden und mit diesen Werten die Theorie berechnet würde, um die Abweichung aufgrund der Standardtoleranzen der E12 Normreihe von ca. 10\% zu vermeiden.
 
-\bibliographystyle{plain}
-\bibliography{refs}
+
+%\newpage
+%\bibliographystyle{plain}
+%\bibliography{refs}
+%\cite{all}
+
 
 \newpage
-%\includepdf[pagecommand = \section{Anhang}, scale = 0.75, pages = 1]{figures/jupyter.pdf}
-%\includepdf[scale = 1, pages = 2-, scale = 0.9]{figures/jupyter.pdf}
+\includepdf[pagecommand = \section{Anhang}, scale = 0.75, pages = 1]{E01_Analysis.ipynb.pdf}
+\includepdf[scale = 1, pages = 2-, scale = 0.9]{E01_Analysis.ipynb.pdf}
 
 \end{document}
