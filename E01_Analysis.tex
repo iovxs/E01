@@ -114,9 +114,9 @@ Dennoch würde eine kleinere Stromverstärkung die Abweichungen in Tabelle~\ref{
 Damit ergeben sich als theoretische Werte $R_\text{Ein} = 15,6\,$k$\Omega$ (Gleichung (3.43) parallel zum Basisspannungsteiler) und $R_\text{Aus} \approx 2\,\Omega$ (Gleichung (3.45)).
 
 \subsubsection{Verstärkung und Phasenverschiebung}
-Bei $5\,$kHz wurde $V_U = 0,925 \pm 0,005$ gemessen. Erwartet wird $V_U \approx 1$ (Gleichung (3.42)), unter Berücksichtigung des Hochpasses am Eingang $0,971$.
+Bei $5\,$kHz wurde $V_U = 0,925 \pm 0,005$ gemessen. Erwartet wird $V_U \approx 1$ (Gleichung (3.42)), unter Berücksichtigung des Hochpasses am Eingang $0,973$.
 Die Phasenverschiebung beträgt $(14,8 \pm 0,5)^\circ$ (Oszilloskop) bzw.\ $11,7^\circ$ (aus $\Delta t = 6,5\,\mu$s).
-Der Emitterfolger selbst invertiert nicht, der Hochpass bewirkt aber noch eine Phasenvoreilung von $\arctan(f_{ug}/f) = 12,8^\circ$. Dieser Wert liegt zwischen den beiden Messungen.
+Der Emitterfolger selbst invertiert nicht, der Hochpass bewirkt aber noch eine Phasenvoreilung von $\arctan(f_{ug}/f) = 12,3^\circ$. Dieser Wert liegt zwischen den beiden Messungen.
 
 \subsubsection{Frequenzgang}
 \begin{figure}[!ht]
@@ -127,7 +127,7 @@ Der Emitterfolger selbst invertiert nicht, der Hochpass bewirkt aber noch eine P
 
 Der Fit eines Hochpasses erster Ordnung in Abbildung~\ref{c2_fg} ergibt $f_{ug} = (1093 \pm 6)\,$Hz.
 Dabei wurde ein systematischer Ablesefehler von $1\,\%$ berücksichtigt, der so gewählt ist, dass $\chi^2_{red} = 1$ gilt. Die Punkte oberhalb von $1,6\,$MHz wurden wegen Resonanzen ausgeschlossen.
-Die Grenzfrequenz ist etwa zehnmal größer als die vorgesehenen $100\,$Hz, da versehentlich $C_E = 10\,$nF statt $100\,$nF eingelötet wurde. Damit liefert Gleichung (3.11) $1022\,$Hz; die verbleibende Abweichung von $11\,\%$ ist durch die Bauteiltoleranzen erklärbar.
+Die Grenzfrequenz ist etwa zehnmal größer als die vorgesehenen $100\,$Hz, da versehentlich $C_E = 10\,$nF statt $100\,$nF eingelötet wurde. Damit liefert Gleichung (3.11) $1022\,$Hz; die verbleibende Abweichung von $7\,\%$ ist durch die Bauteiltoleranzen erklärbar.
 
 \subsubsection{Länge und Wellenimpedanz des Koaxialkabels}
 Der Sprung des Rechtecksignals erreicht das offene Kabelende nach $\Delta t = (147,3 \pm 0,3)\,$ns. Mit $v = \frac{2}{3}c$ folgt
@@ -147,7 +147,7 @@ Größer sind die Abweichungen beim Eingangswiderstand und bei der Verstärkung 
 Sie liegen außerhalb der Messunsicherheiten, da diese nur die Ablesung berücksichtigen, nicht aber die Bauteiltoleranzen (E12 Standardtoleranz 10\%), das angenommene $\beta = 400$ und die Näherungen der Theorie.
 
 Bei der Kollektorschaltung zeigt der Arbeitspunkt, dass die tatsächliche Stromverstärkung mit $\beta \approx 167$ deutlich kleiner war als angenommen.
-Die Grenzfrequenz von $(1137 \pm 13)\,$Hz verfehlt den Zielwert von $100\,$Hz wegen des abweichend eingelöteten Kondensators, passt aber bis auf $11\,\%$ zum tatsächlich verwendeten Wert $C_E = 10\,$nF.
+Die Grenzfrequenz von $(1093 \pm 6)\,$Hz verfehlt den Zielwert von $100\,$Hz wegen des abweichend eingelöteten Kondensators, passt aber bis auf $7\,\%$ zum vermutlich tatsächlich verwendeten Wert $C_E = 10\,$nF.
 Dadurch lag die Messfrequenz von $5\,$kHz noch nicht weit genug oberhalb von $f_{ug}$, so dass der Hochpass auch Verstärkung und Phase merklich beeinflusst.
 Die Verstärkung von $0,925 \pm 0,005$ bleibt auch mit dieser Korrektur $5\,\%$ unter der Erwartung, was durch die Ablesefehler allein nicht erklärt wird, wobei auch hier natürlich zu berücksichtigen ist, dass in die Berechnung der theoretischen Werte auch hier die Bauteiltoleranzen von vor allem den Widerständen mit einfließen.
 Die Wellenimpedanz des Kabels ist mit $50\,\Omega$ verträglich, wegen der großen Unsicherheit von $15\,\Omega$ ist dies jedoch kein strenger Test. Bei der Kabellänge ist nur der Fehler der Zeitmessung berücksichtigt, nicht die Unsicherheit der angenommenen Signalgeschwindigkeit $v = \frac{2}{3}c$. Sodass auch hier die Abweichung zu einer genormten Länge von beispielsweise $30\,$m nicht als signifikant angesehen werden kann.
