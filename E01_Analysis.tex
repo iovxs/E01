@@ -109,7 +109,8 @@ Die Abweichungen von $12\,\%$ und $4\,\%$ sind durch die Bauteiltoleranzen und d
     \end{tabular}
 \end{table}
 
-Die Abweichungen in Tabelle~\ref{op2_table} entstehen durch eine kleinere Stromverstärkung als angenommen: Aus $I_B = I_{R1} - I_{R2} = 82,7\,\mu$A folgt $\beta = I_E/I_B - 1 = 167$.
+Aus $I_B = I_{R1} - I_{R2} = 82,7\,\mu$A folgt $\beta = I_E/I_B - 1 = 167$. Dieser Wert liegt zwar deutlich unter dem angenommenen Wert von $400$, da wir in der Berechnung aber zwei große Ströme voneinander abziehen, führen hier kleine Messunsicherheiten zu großen Abweichungen in der berechneten Verstärkung.
+Dennoch würde eine kleinere Stromverstärkung die Abweichungen in Tabelle~\ref{op2_table} erklären. Es ist ebenfalls möglich, dass der Transistor durch den versehentlichen kurzzeitigen Betrieb in Sperrrichtung etwas geschädigt wurde.
 Damit ergeben sich als theoretische Werte $R_\text{Ein} = 15,6\,$k$\Omega$ (Gleichung (3.43) parallel zum Basisspannungsteiler) und $R_\text{Aus} \approx 2\,\Omega$ (Gleichung (3.45)).
 
 \subsubsection{Verstärkung und Phasenverschiebung}
@@ -124,7 +125,7 @@ Der Emitterfolger selbst invertiert nicht, der Hochpass bewirkt aber noch eine P
     \caption{Frequenzgang der Kollektorschaltung.}\label{c2_fg}
 \end{figure}
 
-Der Fit eines Hochpasses erster Ordnung in Abbildung~\ref{c2_fg} ergibt $f_{ug} = (1137 \pm 13)\,$Hz.
+Der Fit eines Hochpasses erster Ordnung in Abbildung~\ref{c2_fg} ergibt $f_{ug} = (1093 \pm 6)\,$Hz.
 Dabei wurde ein systematischer Ablesefehler von $1\,\%$ berücksichtigt, der so gewählt ist, dass $\chi^2_{red} = 1$ gilt. Die Punkte oberhalb von $1,6\,$MHz wurden wegen Resonanzen ausgeschlossen.
 Die Grenzfrequenz ist etwa zehnmal größer als die vorgesehenen $100\,$Hz, da versehentlich $C_E = 10\,$nF statt $100\,$nF eingelötet wurde. Damit liefert Gleichung (3.11) $1022\,$Hz; die verbleibende Abweichung von $11\,\%$ ist durch die Bauteiltoleranzen erklärbar.
 
@@ -137,7 +138,7 @@ Die weiteren Peaks nach dem Sprung entstehen durch mehrfache Reflexionen am offe
 Minimale Reflexionen ergaben sich bei einem Abschlusswiderstand von $Z = (45 \pm 15)\,\Omega$, was mit dem Standardwert von $50\,\Omega$ verträglich ist.
 
 \subsection{Versuch 3: Aufbau eines PID-Reglers zur Drehzahlregelung eines Gleichstrommotors}
-Die Dimensionierung und die qualitative Auswertung wurden handschriftlich im Messprotokoll \ref{sec:mess} durchgeführt. 
+Die Dimensionierung und die qualitative Auswertung wurden handschriftlich im Messprotokoll (siehe Abschnitt~\ref{sec:mess}) durchgeführt. 
 
 \section{Diskussion}
 Im ersten Versuch stimmen die Eigenschaften der Emitterschaltung gut mit der Theorie überein.
@@ -151,10 +152,10 @@ Dadurch lag die Messfrequenz von $5\,$kHz noch nicht weit genug oberhalb von $f_
 Die Verstärkung von $0,925 \pm 0,005$ bleibt auch mit dieser Korrektur $5\,\%$ unter der Erwartung, was durch die Ablesefehler allein nicht erklärt wird, wobei auch hier natürlich zu berücksichtigen ist, dass in die Berechnung der theoretischen Werte auch hier die Bauteiltoleranzen von vor allem den Widerständen mit einfließen.
 Die Wellenimpedanz des Kabels ist mit $50\,\Omega$ verträglich, wegen der großen Unsicherheit von $15\,\Omega$ ist dies jedoch kein strenger Test. Bei der Kabellänge ist nur der Fehler der Zeitmessung berücksichtigt, nicht die Unsicherheit der angenommenen Signalgeschwindigkeit $v = \frac{2}{3}c$. Sodass auch hier die Abweichung zu einer genormten Länge von beispielsweise $30\,$m nicht als signifikant angesehen werden kann.
 
-Der dritte Versuch bestätigt qualitativ das erwartete Verhalten der Regleranteile: Der P-Anteil bestimmt hauptsächlich die Verzögerung zwischen Ist und Sollwert, der I-Anteil beseitigt die stationäre Regelabweichung und der D-Anteil dämpft die Überschwingungen.
+Der dritte Versuch bestätigt qualitativ das erwartete Verhalten der Regleranteile: Der P-Anteil bestimmt die Regelgeschwindigkeit und verringert die Regelabweichung, der I-Anteil beseitigt die stationäre Regelabweichung nahezu vollständig und der D-Anteil dämpft die Überschwingungen.
 Durch Kombination aller drei Anteile ergab sich eine schnelle und genaue Regelung.
 Da die Parameter nur in Skalenteilen bekannt sind und nach Augenmaß optimiert wurden, ist ein quantitativer Vergleich mit der Theorie nicht möglich.
-Wir können jedoch bestätigen, dass der aufgebaute PID-Regler in der Lage ist, die meisten vorgegebenen Signale auf den Sollwert zu regeln und auch einen Betrieb bei niedrigeren Drehzahlen als ohne Regelung ermöglicht.
+Wir können jedoch bestätigen, dass der aufgebaute PID-Regler in der Lage ist, die Motordrehzahl auf die meisten vorgegebenen Sollwert Signale zu regeln und auch einen Betrieb bei niedrigeren Drehzahlen als ohne Regelung ermöglicht.
 
 Die Genauigkeit der ersten beiden Versuche ließe sich vor allem verbessern, indem die Bauteilwerte und $\beta$ vor dem Einbau gemessen werden und mit diesen Werten die Theorie berechnet würde, um die Abweichung aufgrund der Standardtoleranzen der E12 Normreihe von ca. 10\% zu vermeiden.
 
