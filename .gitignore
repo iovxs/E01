@@ -6,7 +6,9 @@ E01_Analysis.out
 E01_Analysis.pdf
 E01_Analysis.synctex.gz
 E01_Analysis.toc
+E01_Analysis.ipynb.pdf
 refs.aux
 *.blg
 *.bbl
 *.png
+*.html
